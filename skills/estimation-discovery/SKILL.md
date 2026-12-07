@@ -5,7 +5,7 @@ description: >-
 metadata:
   category: research
   status: experimental
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Discovery adaptativo
@@ -40,3 +40,6 @@ Se faltar uma evidência crítica, solicite a próxima pergunta de maior valor. 
 
 ## Saída para o facilitador
 Resumo do item; contexto/equipe; dentro/fora; aceite; etapas e entregáveis; dimensões; referências candidatas; fatos e origem; premissas; riscos/dependências; lacunas com impacto e ação; recomendação do próximo passo. Não dê tamanho aos participantes antes da votação.
+
+## Integração RAID
+Reutilize as respostas desta entrevista em `estimation-raid-management`. Faça varredura de riscos futuros, premissas verificáveis, impedimentos atuais e dependências entre equipes. Use as skills especializadas para aprofundar somente lacunas materiais; não repita perguntas já respondidas. Registre origem, dono/ação, condição de validação e impactos separados. Antes do sizing, devolva gate RAID ao facilitador.

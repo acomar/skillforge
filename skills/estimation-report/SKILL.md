@@ -5,7 +5,7 @@ description: >-
 metadata:
   category: operations
   status: experimental
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Relatório e aprendizado
@@ -24,3 +24,6 @@ Registre tamanho inicial e revisado (se existir), resultado, escopo que mudou, i
 
 ## Integridade
 Valide se status, tamanho, faixa e confiança são coerentes. CONFIRMADO exige tamanho único, confiança média/alta e validação humana; DISCOVERY_NECESSÁRIO exige tamanho nulo e ações. Não declare votação privada quando não foi possível. Não persista nem publique sem autorização. Entregue o relatório mesmo que provisório.
+
+## Registro RAID estruturado
+Inclua campo `raid` do schema de saída em novas sessões (mesmo se não houver registros, informe cobertura e gate), e anexe o mapa quando aplicável. Preserve campos antigos como resumo compatível. Use IDs e referências entre registros, estado, evidência, dono, próxima ação, prazo e critério. Diferencie data necessária de compromisso confirmado do fornecedor. Não apresente risco aceito, premissa validada ou compromisso externo sem evidência. O gate pode condicionar só a previsão quando o sizing estiver fundamentado. Registre gatilhos de revisão.

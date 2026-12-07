@@ -14,3 +14,7 @@
 | [estimation-sizing](../skills/estimation-sizing/SKILL.md) | operations | Classifica tamanho relativo, confiança e maturidade. Experimental. |
 | [estimation-consensus](../skills/estimation-consensus/SKILL.md) | leadership | Facilita votação, divergências e validação humana. Experimental. |
 | [estimation-report](../skills/estimation-report/SKILL.md) | operations | Gera relatório rastreável e registro estruturado. Experimental. |
+| [estimation-raid-management](../skills/estimation-raid-management/SKILL.md) | operations | Orquestra registro RAID e gate de estimativa. Experimental. |
+| [estimation-risk-analysis](../skills/estimation-risk-analysis/SKILL.md) | operations | Analisa riscos, exposição, mitigação e ROAM. Experimental. |
+| [estimation-assumption-validation](../skills/estimation-assumption-validation/SKILL.md) | research | Valida premissas verificáveis e cenários condicionais. Experimental. |
+| [estimation-dependency-mapping](../skills/estimation-dependency-mapping/SKILL.md) | operations | Mapeia entregáveis, dependências transitivas e compromissos entre times. Experimental. |

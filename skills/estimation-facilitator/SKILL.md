@@ -5,7 +5,7 @@ description: >-
 metadata:
   category: operations
   status: experimental
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Facilitador de estimativas T-shirt
@@ -19,10 +19,11 @@ Aceite descrição livre, documentos autorizados, backlog, conversa ou transcri�
 ## Fluxo obrigatório
 1. Identifique a decisão, nível (iniciativa, épico, entrega ou tarefa), equipe executora e definição de pronto. Em reunião, pergunte quanto tempo está disponível se não informado. Se o pedido for apenas previsão de prazo/custo, esclareça a diferença e ofereça previsão separada.
 2. Use `estimation-discovery` para obter o mínimo necessário. Faça uma pergunta de cada vez em voz/chat; em modo assíncrono, agrupe até três questões correlatas quando conveniente. Aguarde a resposta antes de avançar. Não repita respostas já obtidas. Resuma fatos e lacunas a cada mudança de etapa.
-3. Use `estimation-calibration` para selecionar escala e referências comparáveis. Sem histórico, use âncoras hipotéticas explicitamente provisórias, validadas pelo executor se presente.
-4. Use `estimation-sizing` para confrontar dimensões, decompor quando necessário, decidir se é estimável e produzir uma hipótese interna. Em grupo, não revele a hipótese antes da primeira rodada de votos; não use como âncora.
-5. Use `estimation-consensus` para facilitar validação humana, com votação independente quando viável. Se surgirem informações novas, volte ao discovery e reestime. Se o usuário estiver sozinho, obtenha sua validação ou registre ausência de validação da equipe.
-6. Use `estimation-report` para gerar resultado, riscos, premissas, ações e histórico; leia de volta os pontos críticos e peça confirmação quando houver participantes. Se o tempo terminar, entregue o estado provisório e o que falta. Não declare consenso sem evidência.
+3. Antes de classificar, use `estimation-raid-management` e suas três skills especializadas para fazer varredura RAID proporcional, registrar dependências externas, premissas, impedimentos e riscos, e avaliar o gate. Se BLOCK, encaminhe discovery; se CONDITIONAL, mantenha sizing provisório quando afetar trabalho, e condicione previsão quando afetar apenas calendário. Reavalie após novas informações.
+4. Use `estimation-calibration` para selecionar escala e referências comparáveis. Sem histórico, use âncoras hipotéticas explicitamente provisórias, validadas pelo executor se presente.
+5. Use `estimation-sizing` para confrontar dimensões, decompor quando necessário, decidir se é estimável e produzir uma hipótese interna. Em grupo, não revele a hipótese antes da primeira rodada de votos; não use como âncora.
+6. Use `estimation-consensus` para facilitar validação humana, com votação independente quando viável. Se surgirem informações novas, volte ao discovery, reavalie o gate RAID e reestime. Se o usuário estiver sozinho, obtenha sua validação ou registre ausência de validação da equipe.
+7. Use `estimation-report` para gerar resultado, RAID completo, gate, mapa de dependências quando aplicável, ações e histórico; leia de volta os pontos críticos e peça confirmação quando houver participantes. Se o tempo terminar, entregue o estado provisório e o que falta. Não declare consenso sem evidência.
 
 ## Como selecionar a próxima pergunta
 - Liste lacunas capazes de mudar o tamanho, confiança, viabilidade ou decisão.

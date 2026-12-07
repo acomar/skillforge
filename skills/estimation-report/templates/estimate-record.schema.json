@@ -411,6 +411,706 @@
         "object",
         "null"
       ]
+    },
+    "raid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "gate",
+        "gate_reason",
+        "risks",
+        "assumptions",
+        "issues",
+        "dependencies"
+      ],
+      "properties": {
+        "coverage": {
+          "type": "object",
+          "required": [
+            "risks",
+            "assumptions",
+            "issues",
+            "dependencies"
+          ],
+          "properties": {
+            "risks": {
+              "enum": [
+                "IDENTIFICADOS",
+                "NENHUM_IDENTIFICADO_APOS_VERIFICACAO",
+                "NAO_INVESTIGADO"
+              ]
+            },
+            "assumptions": {
+              "enum": [
+                "IDENTIFICADOS",
+                "NENHUM_IDENTIFICADO_APOS_VERIFICACAO",
+                "NAO_INVESTIGADO"
+              ]
+            },
+            "issues": {
+              "enum": [
+                "IDENTIFICADOS",
+                "NENHUM_IDENTIFICADO_APOS_VERIFICACAO",
+                "NAO_INVESTIGADO"
+              ]
+            },
+            "dependencies": {
+              "enum": [
+                "IDENTIFICADOS",
+                "NENHUM_IDENTIFICADO_APOS_VERIFICACAO",
+                "NAO_INVESTIGADO"
+              ]
+            }
+          }
+        },
+        "gate": {
+          "enum": [
+            "PASS",
+            "CONDITIONAL",
+            "BLOCK"
+          ]
+        },
+        "gate_reason": {
+          "type": "string"
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "description",
+              "source",
+              "status",
+              "owner",
+              "action",
+              "due",
+              "exit_criteria",
+              "impact",
+              "links",
+              "cause",
+              "event",
+              "consequence",
+              "probability",
+              "severity",
+              "assessment_basis",
+              "controls",
+              "residual",
+              "roam",
+              "response",
+              "contingency"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^R-[0-9]+$"
+              },
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "exit_criteria": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "impact": {
+                "type": "object",
+                "required": [
+                  "work",
+                  "calendar",
+                  "confidence",
+                  "feasibility"
+                ],
+                "properties": {
+                  "work": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "calendar": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "confidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "feasibility": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cause": {
+                "type": "string"
+              },
+              "event": {
+                "type": "string"
+              },
+              "consequence": {
+                "type": "string"
+              },
+              "probability": {
+                "enum": [
+                  "BAIXA",
+                  "MEDIA",
+                  "ALTA",
+                  "DESCONHECIDA"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "BAIXO",
+                  "MEDIO",
+                  "ALTO",
+                  "DESCONHECIDO"
+                ]
+              },
+              "assessment_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "controls": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "residual": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "roam": {
+                "enum": [
+                  "RESOLVED",
+                  "OWNED",
+                  "ACCEPTED",
+                  "MITIGATED",
+                  null
+                ]
+              },
+              "roam_evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "response": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "contingency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "description",
+              "source",
+              "status",
+              "owner",
+              "action",
+              "due",
+              "exit_criteria",
+              "impact",
+              "links",
+              "if_false",
+              "test",
+              "validator",
+              "needed_by"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^A-[0-9]+$"
+              },
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "PENDENTE",
+                  "VALIDADA",
+                  "REFUTADA",
+                  "EXPIRADA"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "exit_criteria": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "impact": {
+                "type": "object",
+                "required": [
+                  "work",
+                  "calendar",
+                  "confidence",
+                  "feasibility"
+                ],
+                "properties": {
+                  "work": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "calendar": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "confidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "feasibility": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "if_false": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "test": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "validator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "needed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "validation_evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "description",
+              "source",
+              "status",
+              "owner",
+              "action",
+              "due",
+              "exit_criteria",
+              "impact",
+              "links",
+              "blocked_activity",
+              "alternative"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^I-[0-9]+$"
+              },
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "exit_criteria": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "impact": {
+                "type": "object",
+                "required": [
+                  "work",
+                  "calendar",
+                  "confidence",
+                  "feasibility"
+                ],
+                "properties": {
+                  "work": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "calendar": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "confidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "feasibility": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "blocked_activity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "alternative": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "description",
+              "source",
+              "status",
+              "owner",
+              "action",
+              "due",
+              "exit_criteria",
+              "impact",
+              "links",
+              "supplier",
+              "consumer",
+              "deliverable",
+              "acceptance",
+              "kind",
+              "relationship",
+              "predecessors",
+              "blocking",
+              "needed_by",
+              "agreed_commitment",
+              "commitment_evidence",
+              "alternative"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^D-[0-9]+$"
+              },
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "IDENTIFICADA",
+                  "SOLICITADA",
+                  "EM_NEGOCIACAO",
+                  "CONFIRMADA",
+                  "ENTREGUE_VALIDADA",
+                  "BLOQUEADA",
+                  "CANCELADA"
+                ]
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "due": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "exit_criteria": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "impact": {
+                "type": "object",
+                "required": [
+                  "work",
+                  "calendar",
+                  "confidence",
+                  "feasibility"
+                ],
+                "properties": {
+                  "work": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "calendar": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "confidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "feasibility": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "supplier": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "consumer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "deliverable": {
+                "type": "string"
+              },
+              "acceptance": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "relationship": {
+                "enum": [
+                  "DIRETA",
+                  "INDIRETA",
+                  "DESCONHECIDA"
+                ]
+              },
+              "predecessors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "blocking": {
+                "enum": [
+                  "TOTAL",
+                  "PARCIAL",
+                  "NENHUM",
+                  "DESCONHECIDO"
+                ]
+              },
+              "needed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "agreed_commitment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "commitment_evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "alternative": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "review_triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -493,6 +1193,35 @@
               "MEDIA",
               "BAIXA"
             ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "raid"
+        ],
+        "properties": {
+          "raid": {
+            "properties": {
+              "gate": {
+                "const": "BLOCK"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "DISCOVERY_NECESSÁRIO"
+          },
+          "size": {
+            "type": "null"
+          },
+          "range": {
+            "type": "null"
           }
         }
       }

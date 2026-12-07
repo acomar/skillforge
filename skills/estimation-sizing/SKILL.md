@@ -5,7 +5,7 @@ description: >-
 metadata:
   category: operations
   status: experimental
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Dimensionamento relativo
@@ -45,3 +45,6 @@ Dependências, qualidade e risco são explicadores das três dimensões centrais
 
 ## Saída
 Tamanho ou nulo, faixa opcional ordenada, estado, confiança, comparação e referências, dimensão por dimensão, fatores principais, fatores que poderiam alterar o resultado, decomposição e/ou discovery. Explique por que não é um tamanho vizinho quando houver disputa. Não prometer prazo.
+
+## Gate RAID obrigatório
+Consuma o resultado de `estimation-raid-management` antes da validação humana. BLOCK impede tamanho quando não houver faixa defensável; CONDITIONAL por incerteza crítica sobre trabalho impede CONFIRMADO. Dependência crítica apenas de calendário pode manter sizing confirmado quando os demais critérios forem satisfeitos, mas não confirma prazo. Inclua mitigação e integração previstas uma única vez; se a premissa falhar, reestime. Gate PASS não substitui consenso ou demais critérios.

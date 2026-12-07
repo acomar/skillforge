@@ -27,9 +27,13 @@
 
 Comparação com referência menor/maior e justificativa do tamanho:
 
-## Premissas, riscos e dependências
+## RAID: premissas, riscos, impedimentos e dependências
 | Tipo | Fato/hipótese/desconhecido | Fonte | Efeito no tamanho ou calendário | Ação |
 |---|---|---|---|---|
+
+Cobertura R/A/I/D, gate (PASS/CONDITIONAL/BLOCK) e justificativa:
+
+Anexe o registro detalhado `../../estimation-raid-management/assets/raid-register.md` com IDs, vínculos, responsáveis, estado, evidências e ações; anexe o mapa `../../estimation-dependency-mapping/assets/dependency-map.md` quando aplicável. Diferencie esforço de espera externa e data necessária de data acordada.
 
 ## Consenso
 Método, participantes/papéis, condição de privacidade, votos/rodadas reais, divergências, validação e ressalvas:
