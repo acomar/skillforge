@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro de estimativa T-shirt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item",
+    "unit",
+    "decision",
+    "context",
+    "scale",
+    "size",
+    "range",
+    "status",
+    "confidence",
+    "rationale",
+    "scope",
+    "acceptance",
+    "dimensions",
+    "evidence",
+    "assumptions",
+    "dependencies",
+    "risks",
+    "validation",
+    "actions"
+  ],
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scale": {
+      "type": "object",
+      "required": [
+        "version",
+        "status",
+        "references"
+      ],
+      "properties": {
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "EMPIRICA",
+            "PROVISORIA",
+            "NAO_DEFINIDA"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "description",
+              "source",
+              "size"
+            ],
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "size": {
+                "enum": [
+                  "XS",
+                  "S",
+                  "M",
+                  "L",
+                  "XL"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "enum": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        null
+      ]
+    },
+    "range": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "min",
+            "max",
+            "conditions"
+          ],
+          "properties": {
+            "min": {
+              "enum": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
+            },
+            "max": {
+              "enum": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
+            },
+            "conditions": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "CONFIRMADO",
+        "PROVISÓRIO",
+        "DISCOVERY_NECESSÁRIO",
+        "DECOMPOR"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "ALTA",
+        "MEDIA",
+        "BAIXA"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "in",
+        "out"
+      ],
+      "properties": {
+        "in": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "out": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "level",
+          "evidence",
+          "impact"
+        ],
+        "properties": {
+          "name": {
+            "enum": [
+              "esforco",
+              "complexidade",
+              "incerteza",
+              "dependencias",
+              "qualidade",
+              "risco"
+            ]
+          },
+          "level": {
+            "enum": [
+              "BAIXO",
+              "MEDIO",
+              "ALTO",
+              "DESCONHECIDO"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "statement",
+          "source"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "description",
+          "effect"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "effect": {
+            "enum": [
+              "TRABALHO",
+              "CALENDARIO",
+              "AMBOS",
+              "DESCONHECIDO"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "accepted",
+        "method",
+        "notes",
+        "rounds"
+      ],
+      "properties": {
+        "accepted": {
+          "type": "boolean"
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "votes"
+            ],
+            "properties": {
+              "votes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "XS",
+                    "S",
+                    "M",
+                    "L",
+                    "XL",
+                    "?",
+                    "ABSTENCAO"
+                  ]
+                }
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "owner",
+          "exit_criteria"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exit_criteria": {
+            "type": "string"
+          },
+          "due": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "forecast": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "review": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CONFIRMADO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "size": {
+            "enum": [
+              "XS",
+              "S",
+              "M",
+              "L",
+              "XL"
+            ]
+          },
+          "range": {
+            "type": "null"
+          },
+          "confidence": {
+            "enum": [
+              "ALTA",
+              "MEDIA"
+            ]
+          },
+          "validation": {
+            "properties": {
+              "accepted": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "DISCOVERY_NECESSÁRIO"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "size": {
+            "type": "null"
+          },
+          "range": {
+            "type": "null"
+          },
+          "actions": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scale": {
+            "properties": {
+              "status": {
+                "const": "PROVISORIA"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "MEDIA",
+              "BAIXA"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
