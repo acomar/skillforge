@@ -1,28 +1,36 @@
-# T-Shirt Estimation Agent | v1.1.0
+# T-Shirt Estimation Agent | v2.0.0
 
-Pacote de dez Agent Skills em Markdown com YAML front matter. Idioma PT-BR. Reutilizável em agentes que conseguem ler skills e seus recursos. Não contém integrações executáveis nem instala automaticamente uma skill em plataforma alguma.
+Três Agent Skills em português, com responsabilidades reutilizáveis. A versão 2.0 consolida as dez anteriores sem eliminar seus procedimentos. Não instala integrações nem automatiza ações externas.
 
-## Instalação genérica
-Copie as dez pastas para o diretório de skills suportado pelo seu agente, mantendo seus nomes, arquivos SKILL.md e subpastas. Carregue `estimation-facilitator` como entrada e disponibilize as outras nove na mesma raiz. Se sua plataforma não suporta descoberta automática de skills, forneça os dez arquivos como contexto e instrua o agente a coordená-los. As referências e os templates são lidos quando necessários.
+## Instalação e uso
+Copie as três pastas para o diretório de skills do agente, incluindo subpastas. Carregue `estimation-facilitator` como entrada e disponibilize `estimation-sizing` e `estimation-raid-management` na mesma raiz. Em plataformas sem descoberta automática, forneça os três SKILL.md e os recursos necessários. Carregue referências e templates sob demanda.
 
-## Comando de entrada
-“Use a skill estimation-facilitator e conduza uma reunião T-shirt sizing. Faça perguntas adaptativas, uma por vez, até produzir uma estimativa fundamentada. Não invente respostas, não antecipe seu voto e não transforme tamanho em prazo. No final, entregue o relatório da sessão.”
+Comando sugerido: “Use estimation-facilitator com estimation-sizing e estimation-raid-management. Conduza uma reunião de estimativa T-shirt com perguntas adaptativas, uma por vez. Aplique o gate RAID, valide com os executores e gere o relatório fundamentado.”
 
 ## Componentes
-- estimation-facilitator: orquestração, protocolo e modos.
-- estimation-discovery: perguntas universais, módulos de domínio e gate.
-- estimation-calibration: escala, âncoras e aprendizado empírico.
-- estimation-sizing: classificação, confiança, estados e decomposição.
-- estimation-consensus: votação real, afinidade, divergências e validação.
-- estimation-report: registro humano, schema JSON, forecast separado e métricas.
-- estimation-raid-management: gate RAID obrigatório e gestão de impedimentos.
-- estimation-risk-analysis: exposição, resposta e ROAM.
-- estimation-assumption-validation: premissas testáveis e cenários condicionais.
-- estimation-dependency-mapping: dependências entre times, compromissos, cadeias e bloqueios.
+- `estimation-facilitator`: orquestração, discovery em 12 contextos, votação, consenso, registro, forecast separado e aprendizado.
+- `estimation-sizing`: calibração empírica, escala, analogias, confiança, decomposição e estados.
+- `estimation-raid-management`: riscos e ROAM, premissas verificáveis, impedimentos, dependências e compromissos entre times, mapa, gate e revisão.
 
-Antes de concluir, o facilitador faz uma varredura RAID proporcional e aplica o gate. Use os templates em `../estimation-raid-management/assets/raid-register.md` e `../estimation-dependency-mapping/assets/dependency-map.md`.
+## Recursos
+- `references/question-bank.md`: banco adaptativo de perguntas.
+- `references/sources.md`: base de pesquisa e decisões metodológicas.
+- `templates/estimate-record.md` e `templates/estimate-record.schema.json`: relatório e contrato de saída.
+- `../estimation-raid-management/assets/raid-register.md`: registro RAID e mapa de dependências consolidados.
+- `tests/scenarios.md`: 27 cenários de aceitação sintéticos; não são testes executados.
 
-`tests/scenarios.md` contém casos de aceitação para testar o agente antes do uso real. `estimation-facilitator/references/sources.md` contém a base da pesquisa e decisões de design. 
+## Migração 1.1 → 2.0
+| Skill anterior | Destino |
+|---|---|
+| estimation-discovery | estimation-facilitator, Discovery adaptativo |
+| estimation-consensus | estimation-facilitator, Facilitação de consenso |
+| estimation-report | estimation-facilitator, Relatório e aprendizado |
+| estimation-calibration | estimation-sizing, Calibração de escala |
+| estimation-risk-analysis | estimation-raid-management, Análise de riscos |
+| estimation-assumption-validation | estimation-raid-management, Validação de premissas |
+| estimation-dependency-mapping | estimation-raid-management, Mapeamento de dependências |
+
+Atualize prompts e instalações que mencionam os sete nomes antigos. Os caminhos antigos deixam de existir na branch principal; o histórico Git preserva a versão anterior. O contrato JSON de dados permanece idêntico ao da versão 1.1.0.
 
 ## Limites
-O agente não substitui especialistas ou executores. Uma escala necessita contexto; não há conversão universal de camiseta para tempo. A classificação pode ser provisória ou não estimável. Votação privada requer ferramenta ou procedimento que realmente a garanta. Nenhum cenário de teste é uma execução real do agente; são especificações para validação posterior.
+O agente não substitui especialistas nem executores. Uma escala necessita contexto; não há conversão universal de camiseta para tempo. A classificação pode ser provisória ou não estimável. Votação privada requer ferramenta ou procedimento que realmente a garanta. Nenhum cenário de teste é uma execução real do agente; são especificações para validação posterior. Maturidade experimental.

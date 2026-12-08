@@ -12,4 +12,4 @@ Síntese do relatório de pesquisa aprofundada “Estimativa T-shirt em Agile: c
 - [Estudo sobre estimativas relativas](https://www.sciencedirect.com/science/article/pii/S0950584921002251) e [estudo de Planning Poker](https://www.sciencedirect.com/science/article/pii/S0164121208000885): não existe garantia universal de maior precisão.
 - [Comparação de técnicas de estimativa ágil](https://doi.org/10.1142/S021819402350064X): poker, buckets e afinidade.
 
-Decisões de design propostas neste pacote: seis skills, estados de decisão, confiança qualitativa, perguntas adaptativas, limite inicial de rodadas e formato JSON. São políticas operacionais propostas, não padrões universais prescritos pelas fontes. Adapte aos dados e práticas da equipe.
+Decisões de design propostas neste pacote: três skills consolidadas (originalmente seis, depois dez), estados de decisão, confiança qualitativa, perguntas adaptativas, limite inicial de rodadas e formato JSON. São políticas operacionais propostas, não padrões universais prescritos pelas fontes. Adapte aos dados e práticas da equipe.

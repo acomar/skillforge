@@ -33,7 +33,7 @@ Comparação com referência menor/maior e justificativa do tamanho:
 
 Cobertura R/A/I/D, gate (PASS/CONDITIONAL/BLOCK) e justificativa:
 
-Anexe o registro detalhado `../../estimation-raid-management/assets/raid-register.md` com IDs, vínculos, responsáveis, estado, evidências e ações; anexe o mapa `../../estimation-dependency-mapping/assets/dependency-map.md` quando aplicável. Diferencie esforço de espera externa e data necessária de data acordada.
+Anexe o registro detalhado `../../estimation-raid-management/assets/raid-register.md` com IDs, vínculos, responsáveis, estado, evidências e ações; inclua a seção de mapa de dependências desse mesmo registro quando aplicável. Diferencie esforço de espera externa e data necessária de data acordada.
 
 ## Consenso
 Método, participantes/papéis, condição de privacidade, votos/rodadas reais, divergências, validação e ressalvas:
